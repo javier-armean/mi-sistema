@@ -637,7 +637,6 @@ ul.list li.agsep{min-height:34px;background:rgba(255,255,255,.03)}
   <header class="nav"><div><div class="date" id="today"></div><h1 id="h1">Mi dinero</h1></div><div class="avatar" aria-hidden="true"><span>J</span></div></header>
 
   <div id="vHoy" hidden>
-    <a class="mcard" href="#dinero" data-go="dinero" id="hoyMoney"><span class="k" id="pkMoneyK">Puedes gastar hasta el lunes</span><b class="tab" id="pkMoney">–</b><span class="mbar"><i id="pkMoneyBar"></i></span><small id="pkMoneyS"></small></a>
     <section class="ring-hero">
       <svg class="bigring" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3be08a"/><stop offset="1" stop-color="#3cc8d8"/></linearGradient></defs>
         <circle cx="100" cy="100" r="84" class="rt"/><circle cx="100" cy="100" r="84" class="rp" id="hoyRing" stroke-dasharray="527.8" stroke-dashoffset="527.8"/></svg>
@@ -1506,7 +1505,7 @@ function renderHoy(){
   $("hoyHabs").replaceChildren(...hs.map(h=>{const on=regs.has(h.id+"_"+t);const b=el("button","htile"+(on?" on":""));b.type="button";b.setAttribute("aria-pressed",on);
     const ck=el("span","hck");ck.innerHTML='<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
     b.append(ck,el("b",null,h.nombre),el("small",null,on?"Hecho":(h.senal?"Después de "+h.senal:"Pendiente").replace(/^Después de el /,"Después del ")));b.onclick=()=>toggleReg(h.id,t,on);return b}));
-  if(lastR&&cfg){const over=lastR.semana>cfg.tope,mc=$("hoyMoney");mc.classList.toggle("over",over);mc.classList.toggle("near",!over&&lastR.semana>=cfg.tope*.75);
+  if(lastR&&cfg&&$("hoyMoney")){const over=lastR.semana>cfg.tope,mc=$("hoyMoney");mc.classList.toggle("over",over);mc.classList.toggle("near",!over&&lastR.semana>=cfg.tope*.75);
     $("pkMoneyK").textContent=over?"Te has pasado esta semana":"Puedes gastar hasta el lunes";
     $("pkMoney").textContent=over?eur(cfg.tope-lastR.semana):eur(Math.max(0,cfg.tope-lastR.semana));
     $("pkMoneyBar").style.width=Math.min(100,cfg.tope?lastR.semana/cfg.tope*100:100)+"%";
